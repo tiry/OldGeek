@@ -1,0 +1,7 @@
+wGui Application Log (version v4.5.0)
+Severity Levels : [1] Critical, [3] Error, [5] Warning, [8] Info
+Mon Aug 30 23:05:00 2021 [ 8 ] : wGui Application starting
+Mon Aug 30 23:05:00 2021 [ 8 ] : CFontEngine - Loaded new font : 8 point, /snap/caprice32/1/usr/share/caprice32/resources//vera_sans.ttf
+Mon Aug 30 23:05:00 2021 [ 8 ] : Created new CView 
+Mon Aug 30 23:05:00 2021 [ 8 ] : wGui Application entering Exec loop
+Mon Aug 30 23:05:07 2021 [ 8 ] : wGui Application closing

@@ -1,0 +1,1154 @@
+                              1 ;--------------------------------------------------------
+                              2 ; File Created by SDCC : free open source ANSI-C Compiler
+                              3 ; Version 3.6.8 #9946 (Linux)
+                              4 ;--------------------------------------------------------
+                              5 	.module main
+                              6 	.optsdcc -mz80
+                              7 	
+                              8 ;--------------------------------------------------------
+                              9 ; Public variables in this module
+                             10 ;--------------------------------------------------------
+                             11 	.globl _main
+                             12 	.globl _drawSpriteWithSinOffsetX
+                             13 	.globl _drawSpriteWithSinOffset
+                             14 	.globl _checkUserInput
+                             15 	.globl _strcpy
+                             16 	.globl _concatNum
+                             17 	.globl _updateEntities
+                             18 	.globl _cpct_getScreenPtr
+                             19 	.globl _cpct_setPALColour
+                             20 	.globl _cpct_setPalette
+                             21 	.globl _cpct_fw2hw
+                             22 	.globl _cpct_setVideoMode
+                             23 	.globl _cpct_drawSprite
+                             24 	.globl _cpct_isKeyPressed
+                             25 	.globl _cpct_scanKeyboard_f
+                             26 	.globl _cpct_memset
+                             27 	.globl _cpct_disableFirmware
+                             28 	.globl _frameCount
+                             29 	.globl _EFFECT_3
+                             30 	.globl _EFFECT_2
+                             31 	.globl _EFFECT_1
+                             32 ;--------------------------------------------------------
+                             33 ; special function registers
+                             34 ;--------------------------------------------------------
+                             35 ;--------------------------------------------------------
+                             36 ; ram data
+                             37 ;--------------------------------------------------------
+                             38 	.area _DATA
+                             39 ;--------------------------------------------------------
+                             40 ; ram data
+                             41 ;--------------------------------------------------------
+                             42 	.area _INITIALIZED
+   0000                      43 _frameCount::
+   0000                      44 	.ds 2
+                             45 ;--------------------------------------------------------
+                             46 ; absolute external ram data
+                             47 ;--------------------------------------------------------
+                             48 	.area _DABS (ABS)
+                             49 ;--------------------------------------------------------
+                             50 ; global & static initialisations
+                             51 ;--------------------------------------------------------
+                             52 	.area _HOME
+                             53 	.area _GSINIT
+                             54 	.area _GSFINAL
+                             55 	.area _GSINIT
+                             56 ;--------------------------------------------------------
+                             57 ; Home
+                             58 ;--------------------------------------------------------
+                             59 	.area _HOME
+                             60 	.area _HOME
+                             61 ;--------------------------------------------------------
+                             62 ; code
+                             63 ;--------------------------------------------------------
+                             64 	.area _CODE
+                             65 ;src/main.c:34: void checkUserInput (f32 *ax, f32 *ay) {
+                             66 ;	---------------------------------
+                             67 ; Function checkUserInput
+                             68 ; ---------------------------------
+   0000                      69 _checkUserInput::
+   0000 DD E5         [15]   70 	push	ix
+   0002 DD 21 00 00   [14]   71 	ld	ix,#0
+   0006 DD 39         [15]   72 	add	ix,sp
+   0008 F5            [11]   73 	push	af
+   0009 F5            [11]   74 	push	af
+                             75 ;src/main.c:36: cpct_scanKeyboard_f();
+   000A CDr00r00      [17]   76 	call	_cpct_scanKeyboard_f
+                             77 ;src/main.c:40: if      (cpct_isKeyPressed(Key_CursorRight) ) { *ax=0.5;  }
+   000D 21 00 02      [10]   78 	ld	hl, #0x0200
+   0010 CDr00r00      [17]   79 	call	_cpct_isKeyPressed
+   0013 4D            [ 4]   80 	ld	c, l
+   0014 DD 6E 04      [19]   81 	ld	l,4 (ix)
+   0017 DD 66 05      [19]   82 	ld	h,5 (ix)
+   001A 79            [ 4]   83 	ld	a, c
+   001B B7            [ 4]   84 	or	a, a
+   001C 28 0C         [12]   85 	jr	Z,00104$
+   001E AF            [ 4]   86 	xor	a, a
+   001F 77            [ 7]   87 	ld	(hl), a
+   0020 23            [ 6]   88 	inc	hl
+   0021 77            [ 7]   89 	ld	(hl), a
+   0022 23            [ 6]   90 	inc	hl
+   0023 36 00         [10]   91 	ld	(hl), #0x00
+   0025 23            [ 6]   92 	inc	hl
+   0026 36 3F         [10]   93 	ld	(hl), #0x3f
+   0028 18 16         [12]   94 	jr	00105$
+   002A                      95 00104$:
+                             96 ;src/main.c:41: else if (cpct_isKeyPressed(Key_CursorLeft)  ) { *ax=-0.5; }
+   002A E5            [11]   97 	push	hl
+   002B 21 01 01      [10]   98 	ld	hl, #0x0101
+   002E CDr00r00      [17]   99 	call	_cpct_isKeyPressed
+   0031 7D            [ 4]  100 	ld	a, l
+   0032 E1            [10]  101 	pop	hl
+   0033 B7            [ 4]  102 	or	a, a
+   0034 28 0A         [12]  103 	jr	Z,00105$
+   0036 AF            [ 4]  104 	xor	a, a
+   0037 77            [ 7]  105 	ld	(hl), a
+   0038 23            [ 6]  106 	inc	hl
+   0039 77            [ 7]  107 	ld	(hl), a
+   003A 23            [ 6]  108 	inc	hl
+   003B 36 00         [10]  109 	ld	(hl), #0x00
+   003D 23            [ 6]  110 	inc	hl
+   003E 36 BF         [10]  111 	ld	(hl), #0xbf
+   0040                     112 00105$:
+                            113 ;src/main.c:42: if      (cpct_isKeyPressed(Key_CursorUp)    ) { *ay=-0.5; }
+   0040 21 00 01      [10]  114 	ld	hl, #0x0100
+   0043 CDr00r00      [17]  115 	call	_cpct_isKeyPressed
+   0046 4D            [ 4]  116 	ld	c, l
+   0047 DD 6E 06      [19]  117 	ld	l,6 (ix)
+   004A DD 66 07      [19]  118 	ld	h,7 (ix)
+   004D 79            [ 4]  119 	ld	a, c
+   004E B7            [ 4]  120 	or	a, a
+   004F 28 0C         [12]  121 	jr	Z,00109$
+   0051 AF            [ 4]  122 	xor	a, a
+   0052 77            [ 7]  123 	ld	(hl), a
+   0053 23            [ 6]  124 	inc	hl
+   0054 77            [ 7]  125 	ld	(hl), a
+   0055 23            [ 6]  126 	inc	hl
+   0056 36 00         [10]  127 	ld	(hl), #0x00
+   0058 23            [ 6]  128 	inc	hl
+   0059 36 BF         [10]  129 	ld	(hl), #0xbf
+   005B 18 16         [12]  130 	jr	00110$
+   005D                     131 00109$:
+                            132 ;src/main.c:43: else if (cpct_isKeyPressed(Key_CursorDown)  ) { *ay=0.5;  }
+   005D E5            [11]  133 	push	hl
+   005E 21 00 04      [10]  134 	ld	hl, #0x0400
+   0061 CDr00r00      [17]  135 	call	_cpct_isKeyPressed
+   0064 7D            [ 4]  136 	ld	a, l
+   0065 E1            [10]  137 	pop	hl
+   0066 B7            [ 4]  138 	or	a, a
+   0067 28 0A         [12]  139 	jr	Z,00110$
+   0069 AF            [ 4]  140 	xor	a, a
+   006A 77            [ 7]  141 	ld	(hl), a
+   006B 23            [ 6]  142 	inc	hl
+   006C 77            [ 7]  143 	ld	(hl), a
+   006D 23            [ 6]  144 	inc	hl
+   006E 36 00         [10]  145 	ld	(hl), #0x00
+   0070 23            [ 6]  146 	inc	hl
+   0071 36 3F         [10]  147 	ld	(hl), #0x3f
+   0073                     148 00110$:
+                            149 ;src/main.c:46: if      (cpct_isKeyPressed(Key_Q)) {
+   0073 21 08 08      [10]  150 	ld	hl, #0x0808
+   0076 CDr00r00      [17]  151 	call	_cpct_isKeyPressed
+   0079 7D            [ 4]  152 	ld	a, l
+   007A B7            [ 4]  153 	or	a, a
+   007B 28 31         [12]  154 	jr	Z,00115$
+                            155 ;src/main.c:47: g_gravity += 0.01;
+   007D 21 23 3C      [10]  156 	ld	hl, #0x3c23
+   0080 E5            [11]  157 	push	hl
+   0081 21 0A D7      [10]  158 	ld	hl, #0xd70a
+   0084 E5            [11]  159 	push	hl
+   0085 2Ar02r00      [16]  160 	ld	hl, (_g_gravity + 2)
+   0088 E5            [11]  161 	push	hl
+   0089 2Ar00r00      [16]  162 	ld	hl, (_g_gravity)
+   008C E5            [11]  163 	push	hl
+   008D CDr00r00      [17]  164 	call	___fsadd
+   0090 F1            [10]  165 	pop	af
+   0091 F1            [10]  166 	pop	af
+   0092 F1            [10]  167 	pop	af
+   0093 F1            [10]  168 	pop	af
+   0094 DD 72 FF      [19]  169 	ld	-1 (ix), d
+   0097 DD 73 FE      [19]  170 	ld	-2 (ix), e
+   009A DD 74 FD      [19]  171 	ld	-3 (ix), h
+   009D DD 75 FC      [19]  172 	ld	-4 (ix), l
+   00A0 11r00r00      [10]  173 	ld	de, #_g_gravity
+   00A3 21 00 00      [10]  174 	ld	hl, #0
+   00A6 39            [11]  175 	add	hl, sp
+   00A7 01 04 00      [10]  176 	ld	bc, #4
+   00AA ED B0         [21]  177 	ldir
+   00AC 18 3D         [12]  178 	jr	00116$
+   00AE                     179 00115$:
+                            180 ;src/main.c:48: } else  if (cpct_isKeyPressed(Key_A)) {
+   00AE 21 08 20      [10]  181 	ld	hl, #0x2008
+   00B1 CDr00r00      [17]  182 	call	_cpct_isKeyPressed
+   00B4 7D            [ 4]  183 	ld	a, l
+   00B5 B7            [ 4]  184 	or	a, a
+   00B6 28 6F         [12]  185 	jr	Z,00117$
+                            186 ;src/main.c:49: g_gravity -= 0.01;
+   00B8 21 23 3C      [10]  187 	ld	hl, #0x3c23
+   00BB E5            [11]  188 	push	hl
+   00BC 21 0A D7      [10]  189 	ld	hl, #0xd70a
+   00BF E5            [11]  190 	push	hl
+   00C0 2Ar02r00      [16]  191 	ld	hl, (_g_gravity + 2)
+   00C3 E5            [11]  192 	push	hl
+   00C4 2Ar00r00      [16]  193 	ld	hl, (_g_gravity)
+   00C7 E5            [11]  194 	push	hl
+   00C8 CDr00r00      [17]  195 	call	___fssub
+   00CB F1            [10]  196 	pop	af
+   00CC F1            [10]  197 	pop	af
+   00CD F1            [10]  198 	pop	af
+   00CE F1            [10]  199 	pop	af
+   00CF DD 72 FF      [19]  200 	ld	-1 (ix), d
+   00D2 DD 73 FE      [19]  201 	ld	-2 (ix), e
+   00D5 DD 74 FD      [19]  202 	ld	-3 (ix), h
+   00D8 DD 75 FC      [19]  203 	ld	-4 (ix), l
+   00DB 11r00r00      [10]  204 	ld	de, #_g_gravity
+   00DE 21 00 00      [10]  205 	ld	hl, #0
+   00E1 39            [11]  206 	add	hl, sp
+   00E2 01 04 00      [10]  207 	ld	bc, #4
+   00E5 ED B0         [21]  208 	ldir
+   00E7 18 02         [12]  209 	jr	00116$
+                            210 ;src/main.c:52: return;
+   00E9 18 3C         [12]  211 	jr	00117$
+   00EB                     212 00116$:
+                            213 ;src/main.c:56: strcpy(g_message.str, "Gravity:");
+   00EB 21r32r01      [10]  214 	ld	hl, #___str_0
+   00EE E5            [11]  215 	push	hl
+   00EF 21r02r00      [10]  216 	ld	hl, #(_g_message + 0x0002)
+   00F2 E5            [11]  217 	push	hl
+   00F3 CDr00r00      [17]  218 	call	_strcpy
+   00F6 F1            [10]  219 	pop	af
+   00F7 F1            [10]  220 	pop	af
+                            221 ;src/main.c:57: concatNum(&g_message.str[8], g_gravity*100);
+   00F8 2Ar02r00      [16]  222 	ld	hl, (_g_gravity + 2)
+   00FB E5            [11]  223 	push	hl
+   00FC 2Ar00r00      [16]  224 	ld	hl, (_g_gravity)
+   00FF E5            [11]  225 	push	hl
+   0100 21 C8 42      [10]  226 	ld	hl, #0x42c8
+   0103 E5            [11]  227 	push	hl
+   0104 21 00 00      [10]  228 	ld	hl, #0x0000
+   0107 E5            [11]  229 	push	hl
+   0108 CDr00r00      [17]  230 	call	___fsmul
+   010B F1            [10]  231 	pop	af
+   010C F1            [10]  232 	pop	af
+   010D F1            [10]  233 	pop	af
+   010E F1            [10]  234 	pop	af
+   010F D5            [11]  235 	push	de
+   0110 E5            [11]  236 	push	hl
+   0111 CDr00r00      [17]  237 	call	___fs2schar
+   0114 F1            [10]  238 	pop	af
+   0115 F1            [10]  239 	pop	af
+   0116 45            [ 4]  240 	ld	b, l
+   0117 C5            [11]  241 	push	bc
+   0118 33            [ 6]  242 	inc	sp
+   0119 21r0Ar00      [10]  243 	ld	hl, #(_g_message + 0x000a)
+   011C E5            [11]  244 	push	hl
+   011D CDr00r00      [17]  245 	call	_concatNum
+   0120 F1            [10]  246 	pop	af
+   0121 33            [ 6]  247 	inc	sp
+                            248 ;src/main.c:58: g_message.time  = 25;
+   0122 21r16r00      [10]  249 	ld	hl, #(_g_message + 0x0016)
+   0125 36 19         [10]  250 	ld	(hl), #0x19
+   0127                     251 00117$:
+   0127 DD F9         [10]  252 	ld	sp, ix
+   0129 DD E1         [14]  253 	pop	ix
+   012B C9            [10]  254 	ret
+   012C                     255 _EFFECT_1:
+   012C F0 00               256 	.dw #0x00f0
+   012E                     257 _EFFECT_2:
+   012E 48 03               258 	.dw #0x0348
+   0130                     259 _EFFECT_3:
+   0130 F8 07               260 	.dw #0x07f8
+   0132                     261 ___str_0:
+   0132 47 72 61 76 69 74   262 	.ascii "Gravity:"
+        79 3A
+   013A 00                  263 	.db 0x00
+                            264 ;src/main.c:61: void drawSpriteWithSinOffset(TEntity *logo, int frameCount, int sinStart) {
+                            265 ;	---------------------------------
+                            266 ; Function drawSpriteWithSinOffset
+                            267 ; ---------------------------------
+   013B                     268 _drawSpriteWithSinOffset::
+   013B DD E5         [15]  269 	push	ix
+   013D DD 21 00 00   [14]  270 	ld	ix,#0
+   0141 DD 39         [15]  271 	add	ix,sp
+   0143 21 E8 FF      [10]  272 	ld	hl, #-24
+   0146 39            [11]  273 	add	hl, sp
+   0147 F9            [ 6]  274 	ld	sp, hl
+                            275 ;src/main.c:64: int sliceHeight=logo->height/nbSlices;
+   0148 DD 4E 04      [19]  276 	ld	c,4 (ix)
+   014B DD 46 05      [19]  277 	ld	b,5 (ix)
+   014E 21 07 00      [10]  278 	ld	hl, #0x0007
+   0151 09            [11]  279 	add	hl,bc
+   0152 DD 75 F6      [19]  280 	ld	-10 (ix), l
+   0155 DD 74 F7      [19]  281 	ld	-9 (ix), h
+   0158 5E            [ 7]  282 	ld	e, (hl)
+   0159 16 00         [ 7]  283 	ld	d, #0x00
+   015B C5            [11]  284 	push	bc
+   015C 21 32 00      [10]  285 	ld	hl, #0x0032
+   015F E5            [11]  286 	push	hl
+   0160 D5            [11]  287 	push	de
+   0161 CDr00r00      [17]  288 	call	__divsint
+   0164 F1            [10]  289 	pop	af
+   0165 F1            [10]  290 	pop	af
+   0166 C1            [10]  291 	pop	bc
+   0167 DD 75 F0      [19]  292 	ld	-16 (ix), l
+   016A DD 74 F1      [19]  293 	ld	-15 (ix), h
+                            294 ;src/main.c:65: int sprite_offset = logo->width*sliceHeight;
+   016D 21 06 00      [10]  295 	ld	hl, #0x0006
+   0170 09            [11]  296 	add	hl,bc
+   0171 DD 75 F2      [19]  297 	ld	-14 (ix), l
+   0174 DD 74 F3      [19]  298 	ld	-13 (ix), h
+   0177 5E            [ 7]  299 	ld	e, (hl)
+   0178 16 00         [ 7]  300 	ld	d, #0x00
+   017A C5            [11]  301 	push	bc
+   017B DD 6E F0      [19]  302 	ld	l,-16 (ix)
+   017E DD 66 F1      [19]  303 	ld	h,-15 (ix)
+   0181 E5            [11]  304 	push	hl
+   0182 D5            [11]  305 	push	de
+   0183 CDr00r00      [17]  306 	call	__mulint
+   0186 F1            [10]  307 	pop	af
+   0187 F1            [10]  308 	pop	af
+   0188 C1            [10]  309 	pop	bc
+   0189 DD 75 EE      [19]  310 	ld	-18 (ix), l
+   018C DD 74 EF      [19]  311 	ld	-17 (ix), h
+                            312 ;src/main.c:68: int sinVal=0;
+   018F DD 36 F4 00   [19]  313 	ld	-12 (ix), #0x00
+   0193 DD 36 F5 00   [19]  314 	ld	-11 (ix), #0x00
+                            315 ;src/main.c:71: sinIdx=(frameCount/2)%120;  
+   0197 DD 5E 06      [19]  316 	ld	e,6 (ix)
+   019A DD 56 07      [19]  317 	ld	d,7 (ix)
+   019D CB 7A         [ 8]  318 	bit	7, d
+   019F 28 01         [12]  319 	jr	Z,00111$
+   01A1 13            [ 6]  320 	inc	de
+   01A2                     321 00111$:
+   01A2 CB 2A         [ 8]  322 	sra	d
+   01A4 CB 1B         [ 8]  323 	rr	e
+   01A6 C5            [11]  324 	push	bc
+   01A7 21 78 00      [10]  325 	ld	hl, #0x0078
+   01AA E5            [11]  326 	push	hl
+   01AB D5            [11]  327 	push	de
+   01AC CDr00r00      [17]  328 	call	__modsint
+   01AF F1            [10]  329 	pop	af
+   01B0 F1            [10]  330 	pop	af
+   01B1 C1            [10]  331 	pop	bc
+   01B2 DD 75 EC      [19]  332 	ld	-20 (ix), l
+   01B5 DD 74 ED      [19]  333 	ld	-19 (ix), h
+                            334 ;src/main.c:73: for (int i =0; i < nbSlices; i++) {
+   01B8 DD 71 FB      [19]  335 	ld	-5 (ix), c
+   01BB DD 70 FC      [19]  336 	ld	-4 (ix), b
+   01BE DD 71 F9      [19]  337 	ld	-7 (ix), c
+   01C1 DD 70 FA      [19]  338 	ld	-6 (ix), b
+   01C4 21 00 00      [10]  339 	ld	hl, #0x0000
+   01C7 E3            [19]  340 	ex	(sp), hl
+   01C8                     341 00107$:
+   01C8 DD 7E E8      [19]  342 	ld	a, -24 (ix)
+   01CB D6 32         [ 7]  343 	sub	a, #0x32
+   01CD DD 7E E9      [19]  344 	ld	a, -23 (ix)
+   01D0 17            [ 4]  345 	rla
+   01D1 3F            [ 4]  346 	ccf
+   01D2 1F            [ 4]  347 	rra
+   01D3 DE 80         [ 7]  348 	sbc	a, #0x80
+   01D5 D2rDFr02      [10]  349 	jp	NC, 00109$
+                            350 ;src/main.c:75: if (sinStart<=i) {
+   01D8 DD 7E E8      [19]  351 	ld	a, -24 (ix)
+   01DB DD 96 08      [19]  352 	sub	a, 8 (ix)
+   01DE DD 7E E9      [19]  353 	ld	a, -23 (ix)
+   01E1 DD 9E 09      [19]  354 	sbc	a, 9 (ix)
+   01E4 E2rE9r01      [10]  355 	jp	PO, 00133$
+   01E7 EE 80         [ 7]  356 	xor	a, #0x80
+   01E9                     357 00133$:
+   01E9 FAr00r02      [10]  358 	jp	M, 00102$
+                            359 ;src/main.c:76: sinVal=sin_table[sinIdx];
+   01EC 3Er00         [ 7]  360 	ld	a, #<(_sin_table)
+   01EE DD 86 EC      [19]  361 	add	a, -20 (ix)
+   01F1 5F            [ 4]  362 	ld	e, a
+   01F2 3Es00         [ 7]  363 	ld	a, #>(_sin_table)
+   01F4 DD 8E ED      [19]  364 	adc	a, -19 (ix)
+   01F7 57            [ 4]  365 	ld	d, a
+   01F8 1A            [ 7]  366 	ld	a, (de)
+   01F9 DD 77 F4      [19]  367 	ld	-12 (ix), a
+   01FC DD 36 F5 00   [19]  368 	ld	-11 (ix), #0x00
+   0200                     369 00102$:
+                            370 ;src/main.c:78: screenPtr = cpct_getScreenPtr(CPCT_VMEM_START, logo->x+sinVal, 2*logo->y + (i)*sliceHeight);
+   0200 DD 6E FB      [19]  371 	ld	l,-5 (ix)
+   0203 DD 66 FC      [19]  372 	ld	h,-4 (ix)
+   0206 11 05 00      [10]  373 	ld	de, #0x0005
+   0209 19            [11]  374 	add	hl, de
+   020A 56            [ 7]  375 	ld	d, (hl)
+   020B CB 22         [ 8]  376 	sla	d
+   020D DD 5E E8      [19]  377 	ld	e, -24 (ix)
+   0210 DD 66 F0      [19]  378 	ld	h, -16 (ix)
+   0213 D5            [11]  379 	push	de
+   0214 C5            [11]  380 	push	bc
+   0215 2E 00         [ 7]  381 	ld	l, #0x00
+   0217 55            [ 4]  382 	ld	d, l
+   0218 06 08         [ 7]  383 	ld	b, #0x08
+   021A                     384 00134$:
+   021A 29            [11]  385 	add	hl, hl
+   021B 30 01         [12]  386 	jr	NC,00135$
+   021D 19            [11]  387 	add	hl, de
+   021E                     388 00135$:
+   021E 10 FA         [13]  389 	djnz	00134$
+   0220 C1            [10]  390 	pop	bc
+   0221 D1            [10]  391 	pop	de
+   0222 7A            [ 4]  392 	ld	a, d
+   0223 85            [ 4]  393 	add	a, l
+   0224 57            [ 4]  394 	ld	d, a
+   0225 DD 6E F9      [19]  395 	ld	l,-7 (ix)
+   0228 DD 66 FA      [19]  396 	ld	h,-6 (ix)
+   022B 23            [ 6]  397 	inc	hl
+   022C 23            [ 6]  398 	inc	hl
+   022D 23            [ 6]  399 	inc	hl
+   022E 23            [ 6]  400 	inc	hl
+   022F 5E            [ 7]  401 	ld	e, (hl)
+   0230 DD 6E F4      [19]  402 	ld	l, -12 (ix)
+   0233 7B            [ 4]  403 	ld	a, e
+   0234 85            [ 4]  404 	add	a, l
+   0235 C5            [11]  405 	push	bc
+   0236 5F            [ 4]  406 	ld	e, a
+   0237 D5            [11]  407 	push	de
+   0238 21 00 C0      [10]  408 	ld	hl, #0xc000
+   023B E5            [11]  409 	push	hl
+   023C CDr00r00      [17]  410 	call	_cpct_getScreenPtr
+   023F C1            [10]  411 	pop	bc
+   0240 DD 75 EA      [19]  412 	ld	-22 (ix), l
+   0243 DD 74 EB      [19]  413 	ld	-21 (ix), h
+                            414 ;src/main.c:79: cpct_drawSprite(logo->sprite+i*sprite_offset, screenPtr , logo->width, logo->height/nbSlices);
+   0246 DD 6E F6      [19]  415 	ld	l,-10 (ix)
+   0249 DD 66 F7      [19]  416 	ld	h,-9 (ix)
+   024C 5E            [ 7]  417 	ld	e, (hl)
+   024D 16 00         [ 7]  418 	ld	d, #0x00
+   024F C5            [11]  419 	push	bc
+   0250 21 32 00      [10]  420 	ld	hl, #0x0032
+   0253 E5            [11]  421 	push	hl
+   0254 D5            [11]  422 	push	de
+   0255 CDr00r00      [17]  423 	call	__divsint
+   0258 F1            [10]  424 	pop	af
+   0259 F1            [10]  425 	pop	af
+   025A C1            [10]  426 	pop	bc
+   025B DD 75 FD      [19]  427 	ld	-3 (ix), l
+   025E DD 6E F2      [19]  428 	ld	l,-14 (ix)
+   0261 DD 66 F3      [19]  429 	ld	h,-13 (ix)
+   0264 7E            [ 7]  430 	ld	a, (hl)
+   0265 DD 77 F8      [19]  431 	ld	-8 (ix), a
+   0268 DD 7E EA      [19]  432 	ld	a, -22 (ix)
+   026B DD 77 FE      [19]  433 	ld	-2 (ix), a
+   026E DD 7E EB      [19]  434 	ld	a, -21 (ix)
+   0271 DD 77 FF      [19]  435 	ld	-1 (ix), a
+   0274 69            [ 4]  436 	ld	l, c
+   0275 60            [ 4]  437 	ld	h, b
+   0276 5E            [ 7]  438 	ld	e, (hl)
+   0277 23            [ 6]  439 	inc	hl
+   0278 56            [ 7]  440 	ld	d, (hl)
+   0279 C5            [11]  441 	push	bc
+   027A D5            [11]  442 	push	de
+   027B DD 6E EE      [19]  443 	ld	l,-18 (ix)
+   027E DD 66 EF      [19]  444 	ld	h,-17 (ix)
+   0281 E5            [11]  445 	push	hl
+   0282 DD 6E E8      [19]  446 	ld	l,-24 (ix)
+   0285 DD 66 E9      [19]  447 	ld	h,-23 (ix)
+   0288 E5            [11]  448 	push	hl
+   0289 CDr00r00      [17]  449 	call	__mulint
+   028C F1            [10]  450 	pop	af
+   028D F1            [10]  451 	pop	af
+   028E D1            [10]  452 	pop	de
+   028F C1            [10]  453 	pop	bc
+   0290 19            [11]  454 	add	hl,de
+   0291 EB            [ 4]  455 	ex	de,hl
+   0292 C5            [11]  456 	push	bc
+   0293 DD 66 FD      [19]  457 	ld	h, -3 (ix)
+   0296 DD 6E F8      [19]  458 	ld	l, -8 (ix)
+   0299 E5            [11]  459 	push	hl
+   029A DD 6E FE      [19]  460 	ld	l,-2 (ix)
+   029D DD 66 FF      [19]  461 	ld	h,-1 (ix)
+   02A0 E5            [11]  462 	push	hl
+   02A1 D5            [11]  463 	push	de
+   02A2 CDr00r00      [17]  464 	call	_cpct_drawSprite
+   02A5 C1            [10]  465 	pop	bc
+                            466 ;src/main.c:81: if (i>=sinStart) {
+   02A6 DD 7E E8      [19]  467 	ld	a, -24 (ix)
+   02A9 DD 96 08      [19]  468 	sub	a, 8 (ix)
+   02AC DD 7E E9      [19]  469 	ld	a, -23 (ix)
+   02AF DD 9E 09      [19]  470 	sbc	a, 9 (ix)
+   02B2 E2rB7r02      [10]  471 	jp	PO, 00136$
+   02B5 EE 80         [ 7]  472 	xor	a, #0x80
+   02B7                     473 00136$:
+   02B7 FArD3r02      [10]  474 	jp	M, 00108$
+                            475 ;src/main.c:82: sinIdx=(sinIdx+1)%120;
+   02BA DD 5E EC      [19]  476 	ld	e,-20 (ix)
+   02BD DD 56 ED      [19]  477 	ld	d,-19 (ix)
+   02C0 13            [ 6]  478 	inc	de
+   02C1 C5            [11]  479 	push	bc
+   02C2 21 78 00      [10]  480 	ld	hl, #0x0078
+   02C5 E5            [11]  481 	push	hl
+   02C6 D5            [11]  482 	push	de
+   02C7 CDr00r00      [17]  483 	call	__modsint
+   02CA F1            [10]  484 	pop	af
+   02CB F1            [10]  485 	pop	af
+   02CC C1            [10]  486 	pop	bc
+   02CD DD 75 EC      [19]  487 	ld	-20 (ix), l
+   02D0 DD 74 ED      [19]  488 	ld	-19 (ix), h
+   02D3                     489 00108$:
+                            490 ;src/main.c:73: for (int i =0; i < nbSlices; i++) {
+   02D3 DD 34 E8      [23]  491 	inc	-24 (ix)
+   02D6 C2rC8r01      [10]  492 	jp	NZ,00107$
+   02D9 DD 34 E9      [23]  493 	inc	-23 (ix)
+   02DC C3rC8r01      [10]  494 	jp	00107$
+   02DF                     495 00109$:
+   02DF DD F9         [10]  496 	ld	sp, ix
+   02E1 DD E1         [14]  497 	pop	ix
+   02E3 C9            [10]  498 	ret
+                            499 ;src/main.c:88: void drawSpriteWithSinOffsetX(TEntity *logo, int frameCount) {
+                            500 ;	---------------------------------
+                            501 ; Function drawSpriteWithSinOffsetX
+                            502 ; ---------------------------------
+   02E4                     503 _drawSpriteWithSinOffsetX::
+   02E4 DD E5         [15]  504 	push	ix
+   02E6 DD 21 00 00   [14]  505 	ld	ix,#0
+   02EA DD 39         [15]  506 	add	ix,sp
+   02EC 21 E9 FF      [10]  507 	ld	hl, #-23
+   02EF 39            [11]  508 	add	hl, sp
+   02F0 F9            [ 6]  509 	ld	sp, hl
+                            510 ;src/main.c:91: int sliceHeight=logo->height/nbSlices;
+   02F1 DD 5E 04      [19]  511 	ld	e,4 (ix)
+   02F4 DD 56 05      [19]  512 	ld	d,5 (ix)
+   02F7 21 07 00      [10]  513 	ld	hl, #0x0007
+   02FA 19            [11]  514 	add	hl,de
+   02FB DD 75 F3      [19]  515 	ld	-13 (ix), l
+   02FE DD 74 F4      [19]  516 	ld	-12 (ix), h
+   0301 4E            [ 7]  517 	ld	c, (hl)
+   0302 06 00         [ 7]  518 	ld	b, #0x00
+   0304 D5            [11]  519 	push	de
+   0305 21 32 00      [10]  520 	ld	hl, #0x0032
+   0308 E5            [11]  521 	push	hl
+   0309 C5            [11]  522 	push	bc
+   030A CDr00r00      [17]  523 	call	__divsint
+   030D F1            [10]  524 	pop	af
+   030E F1            [10]  525 	pop	af
+   030F D1            [10]  526 	pop	de
+   0310 DD 75 ED      [19]  527 	ld	-19 (ix), l
+   0313 DD 74 EE      [19]  528 	ld	-18 (ix), h
+                            529 ;src/main.c:92: int sprite_offset = logo->width*sliceHeight;
+   0316 21 06 00      [10]  530 	ld	hl, #0x0006
+   0319 19            [11]  531 	add	hl,de
+   031A DD 75 F7      [19]  532 	ld	-9 (ix), l
+   031D DD 74 F8      [19]  533 	ld	-8 (ix), h
+   0320 4E            [ 7]  534 	ld	c, (hl)
+   0321 06 00         [ 7]  535 	ld	b, #0x00
+   0323 D5            [11]  536 	push	de
+   0324 DD 6E ED      [19]  537 	ld	l,-19 (ix)
+   0327 DD 66 EE      [19]  538 	ld	h,-18 (ix)
+   032A E5            [11]  539 	push	hl
+   032B C5            [11]  540 	push	bc
+   032C CDr00r00      [17]  541 	call	__mulint
+   032F F1            [10]  542 	pop	af
+   0330 F1            [10]  543 	pop	af
+   0331 D1            [10]  544 	pop	de
+   0332 DD 75 F1      [19]  545 	ld	-15 (ix), l
+   0335 DD 74 F2      [19]  546 	ld	-14 (ix), h
+                            547 ;src/main.c:98: sinIdx=(frameCount/2)%240;  
+   0338 DD 4E 06      [19]  548 	ld	c,6 (ix)
+   033B DD 46 07      [19]  549 	ld	b,7 (ix)
+   033E CB 78         [ 8]  550 	bit	7, b
+   0340 28 01         [12]  551 	jr	Z,00113$
+   0342 03            [ 6]  552 	inc	bc
+   0343                     553 00113$:
+   0343 CB 28         [ 8]  554 	sra	b
+   0345 CB 19         [ 8]  555 	rr	c
+   0347 D5            [11]  556 	push	de
+   0348 21 F0 00      [10]  557 	ld	hl, #0x00f0
+   034B E5            [11]  558 	push	hl
+   034C C5            [11]  559 	push	bc
+   034D CDr00r00      [17]  560 	call	__modsint
+   0350 F1            [10]  561 	pop	af
+   0351 F1            [10]  562 	pop	af
+   0352 D1            [10]  563 	pop	de
+   0353 DD 75 EF      [19]  564 	ld	-17 (ix), l
+   0356 DD 74 F0      [19]  565 	ld	-16 (ix), h
+                            566 ;src/main.c:99: for (int i =0; i < nbSlices; i++) {
+   0359 DD 73 FE      [19]  567 	ld	-2 (ix), e
+   035C DD 72 FF      [19]  568 	ld	-1 (ix), d
+   035F DD 73 F5      [19]  569 	ld	-11 (ix), e
+   0362 DD 72 F6      [19]  570 	ld	-10 (ix), d
+   0365 21 00 00      [10]  571 	ld	hl, #0x0000
+   0368 E3            [19]  572 	ex	(sp), hl
+   0369                     573 00109$:
+   0369 DD 7E E9      [19]  574 	ld	a, -23 (ix)
+   036C D6 32         [ 7]  575 	sub	a, #0x32
+   036E DD 7E EA      [19]  576 	ld	a, -22 (ix)
+   0371 17            [ 4]  577 	rla
+   0372 3F            [ 4]  578 	ccf
+   0373 1F            [ 4]  579 	rra
+   0374 DE 80         [ 7]  580 	sbc	a, #0x80
+   0376 D2rA2r04      [10]  581 	jp	NC, 00111$
+                            582 ;src/main.c:101: if (sinIdx<120) {
+   0379 DD 7E EF      [19]  583 	ld	a, -17 (ix)
+   037C D6 78         [ 7]  584 	sub	a, #0x78
+   037E DD 7E F0      [19]  585 	ld	a, -16 (ix)
+   0381 17            [ 4]  586 	rla
+   0382 3F            [ 4]  587 	ccf
+   0383 1F            [ 4]  588 	rra
+   0384 DE 80         [ 7]  589 	sbc	a, #0x80
+   0386 30 0C         [12]  590 	jr	NC,00105$
+                            591 ;src/main.c:102: sinVal = sin_table_2[0];
+   0388 3Ar00r00      [13]  592 	ld	a, (#_sin_table_2 + 0)
+   038B DD 77 F9      [19]  593 	ld	-7 (ix), a
+   038E DD 36 FA 00   [19]  594 	ld	-6 (ix), #0x00
+   0392 18 41         [12]  595 	jr	00106$
+   0394                     596 00105$:
+                            597 ;src/main.c:104: if (i%2==0) {
+   0394 D5            [11]  598 	push	de
+   0395 21 02 00      [10]  599 	ld	hl, #0x0002
+   0398 E5            [11]  600 	push	hl
+   0399 DD 6E E9      [19]  601 	ld	l,-23 (ix)
+   039C DD 66 EA      [19]  602 	ld	h,-22 (ix)
+   039F E5            [11]  603 	push	hl
+                            604 ;src/main.c:105: sinVal = sin_table_2[sinIdx-120];
+   03A0 CDr00r00      [17]  605 	call	__modsint
+   03A3 F1            [10]  606 	pop	af
+   03A4 F1            [10]  607 	pop	af
+   03A5 D1            [10]  608 	pop	de
+   03A6 DD 4E EF      [19]  609 	ld	c, -17 (ix)
+                            610 ;src/main.c:104: if (i%2==0) {
+   03A9 7C            [ 4]  611 	ld	a, h
+   03AA B5            [ 4]  612 	or	a,l
+   03AB 20 15         [12]  613 	jr	NZ,00102$
+                            614 ;src/main.c:105: sinVal = sin_table_2[sinIdx-120];
+   03AD 79            [ 4]  615 	ld	a, c
+   03AE C6 88         [ 7]  616 	add	a, #0x88
+   03B0 4F            [ 4]  617 	ld	c, a
+   03B1 17            [ 4]  618 	rla
+   03B2 9F            [ 4]  619 	sbc	a, a
+   03B3 47            [ 4]  620 	ld	b, a
+   03B4 21r00r00      [10]  621 	ld	hl, #_sin_table_2
+   03B7 09            [11]  622 	add	hl, bc
+   03B8 4E            [ 7]  623 	ld	c, (hl)
+   03B9 DD 71 F9      [19]  624 	ld	-7 (ix), c
+   03BC DD 36 FA 00   [19]  625 	ld	-6 (ix), #0x00
+   03C0 18 13         [12]  626 	jr	00106$
+   03C2                     627 00102$:
+                            628 ;src/main.c:107: sinVal = sin_table_2[240-sinIdx];
+   03C2 3E F0         [ 7]  629 	ld	a, #0xf0
+   03C4 91            [ 4]  630 	sub	a, c
+   03C5 4F            [ 4]  631 	ld	c, a
+   03C6 17            [ 4]  632 	rla
+   03C7 9F            [ 4]  633 	sbc	a, a
+   03C8 47            [ 4]  634 	ld	b, a
+   03C9 21r00r00      [10]  635 	ld	hl, #_sin_table_2
+   03CC 09            [11]  636 	add	hl, bc
+   03CD 4E            [ 7]  637 	ld	c, (hl)
+   03CE DD 71 F9      [19]  638 	ld	-7 (ix), c
+   03D1 DD 36 FA 00   [19]  639 	ld	-6 (ix), #0x00
+   03D5                     640 00106$:
+                            641 ;src/main.c:111: screenPtr = cpct_getScreenPtr(CPCT_VMEM_START, logo->x+sinVal, 2*logo->y + (i)*sliceHeight);
+   03D5 DD 6E FE      [19]  642 	ld	l,-2 (ix)
+   03D8 DD 66 FF      [19]  643 	ld	h,-1 (ix)
+   03DB 01 05 00      [10]  644 	ld	bc, #0x0005
+   03DE 09            [11]  645 	add	hl, bc
+   03DF 4E            [ 7]  646 	ld	c, (hl)
+   03E0 CB 21         [ 8]  647 	sla	c
+   03E2 DD 46 E9      [19]  648 	ld	b, -23 (ix)
+   03E5 DD 66 ED      [19]  649 	ld	h, -19 (ix)
+   03E8 D5            [11]  650 	push	de
+   03E9 58            [ 4]  651 	ld	e, b
+   03EA 2E 00         [ 7]  652 	ld	l, #0x00
+   03EC 55            [ 4]  653 	ld	d, l
+   03ED 06 08         [ 7]  654 	ld	b, #0x08
+   03EF                     655 00135$:
+   03EF 29            [11]  656 	add	hl, hl
+   03F0 30 01         [12]  657 	jr	NC,00136$
+   03F2 19            [11]  658 	add	hl, de
+   03F3                     659 00136$:
+   03F3 10 FA         [13]  660 	djnz	00135$
+   03F5 D1            [10]  661 	pop	de
+   03F6 79            [ 4]  662 	ld	a, c
+   03F7 85            [ 4]  663 	add	a, l
+   03F8 47            [ 4]  664 	ld	b, a
+   03F9 DD 6E F5      [19]  665 	ld	l,-11 (ix)
+   03FC DD 66 F6      [19]  666 	ld	h,-10 (ix)
+   03FF 23            [ 6]  667 	inc	hl
+   0400 23            [ 6]  668 	inc	hl
+   0401 23            [ 6]  669 	inc	hl
+   0402 23            [ 6]  670 	inc	hl
+   0403 4E            [ 7]  671 	ld	c, (hl)
+   0404 DD 6E F9      [19]  672 	ld	l, -7 (ix)
+   0407 79            [ 4]  673 	ld	a, c
+   0408 85            [ 4]  674 	add	a, l
+   0409 D5            [11]  675 	push	de
+   040A C5            [11]  676 	push	bc
+   040B 33            [ 6]  677 	inc	sp
+   040C F5            [11]  678 	push	af
+   040D 33            [ 6]  679 	inc	sp
+   040E 21 00 C0      [10]  680 	ld	hl, #0xc000
+   0411 E5            [11]  681 	push	hl
+   0412 CDr00r00      [17]  682 	call	_cpct_getScreenPtr
+   0415 D1            [10]  683 	pop	de
+   0416 DD 75 EB      [19]  684 	ld	-21 (ix), l
+   0419 DD 74 EC      [19]  685 	ld	-20 (ix), h
+                            686 ;src/main.c:112: cpct_drawSprite(logo->sprite+i*sprite_offset, screenPtr , logo->width, logo->height/nbSlices);
+   041C DD 6E F3      [19]  687 	ld	l,-13 (ix)
+   041F DD 66 F4      [19]  688 	ld	h,-12 (ix)
+   0422 4E            [ 7]  689 	ld	c, (hl)
+   0423 06 00         [ 7]  690 	ld	b, #0x00
+   0425 D5            [11]  691 	push	de
+   0426 21 32 00      [10]  692 	ld	hl, #0x0032
+   0429 E5            [11]  693 	push	hl
+   042A C5            [11]  694 	push	bc
+   042B CDr00r00      [17]  695 	call	__divsint
+   042E F1            [10]  696 	pop	af
+   042F F1            [10]  697 	pop	af
+   0430 D1            [10]  698 	pop	de
+   0431 DD 75 F9      [19]  699 	ld	-7 (ix), l
+   0434 DD 6E F7      [19]  700 	ld	l,-9 (ix)
+   0437 DD 66 F8      [19]  701 	ld	h,-8 (ix)
+   043A 7E            [ 7]  702 	ld	a, (hl)
+   043B DD 77 FD      [19]  703 	ld	-3 (ix), a
+   043E DD 7E EB      [19]  704 	ld	a, -21 (ix)
+   0441 DD 77 FB      [19]  705 	ld	-5 (ix), a
+   0444 DD 7E EC      [19]  706 	ld	a, -20 (ix)
+   0447 DD 77 FC      [19]  707 	ld	-4 (ix), a
+   044A 6B            [ 4]  708 	ld	l, e
+   044B 62            [ 4]  709 	ld	h, d
+   044C 4E            [ 7]  710 	ld	c, (hl)
+   044D 23            [ 6]  711 	inc	hl
+   044E 46            [ 7]  712 	ld	b, (hl)
+   044F C5            [11]  713 	push	bc
+   0450 D5            [11]  714 	push	de
+   0451 DD 6E F1      [19]  715 	ld	l,-15 (ix)
+   0454 DD 66 F2      [19]  716 	ld	h,-14 (ix)
+   0457 E5            [11]  717 	push	hl
+   0458 DD 6E E9      [19]  718 	ld	l,-23 (ix)
+   045B DD 66 EA      [19]  719 	ld	h,-22 (ix)
+   045E E5            [11]  720 	push	hl
+   045F CDr00r00      [17]  721 	call	__mulint
+   0462 F1            [10]  722 	pop	af
+   0463 F1            [10]  723 	pop	af
+   0464 D1            [10]  724 	pop	de
+   0465 C1            [10]  725 	pop	bc
+   0466 09            [11]  726 	add	hl,bc
+   0467 4D            [ 4]  727 	ld	c, l
+   0468 44            [ 4]  728 	ld	b, h
+   0469 D5            [11]  729 	push	de
+   046A DD 66 F9      [19]  730 	ld	h, -7 (ix)
+   046D DD 6E FD      [19]  731 	ld	l, -3 (ix)
+   0470 E5            [11]  732 	push	hl
+   0471 DD 6E FB      [19]  733 	ld	l,-5 (ix)
+   0474 DD 66 FC      [19]  734 	ld	h,-4 (ix)
+   0477 E5            [11]  735 	push	hl
+   0478 C5            [11]  736 	push	bc
+   0479 CDr00r00      [17]  737 	call	_cpct_drawSprite
+   047C D1            [10]  738 	pop	de
+                            739 ;src/main.c:113: sinIdx=(sinIdx+1)%240;
+   047D DD 4E EF      [19]  740 	ld	c,-17 (ix)
+   0480 DD 46 F0      [19]  741 	ld	b,-16 (ix)
+   0483 03            [ 6]  742 	inc	bc
+   0484 D5            [11]  743 	push	de
+   0485 21 F0 00      [10]  744 	ld	hl, #0x00f0
+   0488 E5            [11]  745 	push	hl
+   0489 C5            [11]  746 	push	bc
+   048A CDr00r00      [17]  747 	call	__modsint
+   048D F1            [10]  748 	pop	af
+   048E F1            [10]  749 	pop	af
+   048F D1            [10]  750 	pop	de
+   0490 DD 75 EF      [19]  751 	ld	-17 (ix), l
+   0493 DD 74 F0      [19]  752 	ld	-16 (ix), h
+                            753 ;src/main.c:99: for (int i =0; i < nbSlices; i++) {
+   0496 DD 34 E9      [23]  754 	inc	-23 (ix)
+   0499 C2r69r03      [10]  755 	jp	NZ,00109$
+   049C DD 34 EA      [23]  756 	inc	-22 (ix)
+   049F C3r69r03      [10]  757 	jp	00109$
+   04A2                     758 00111$:
+   04A2 DD F9         [10]  759 	ld	sp, ix
+   04A4 DD E1         [14]  760 	pop	ix
+   04A6 C9            [10]  761 	ret
+                            762 ;src/main.c:119: void main(void) {
+                            763 ;	---------------------------------
+                            764 ; Function main
+                            765 ; ---------------------------------
+   04A7                     766 _main::
+   04A7 DD E5         [15]  767 	push	ix
+   04A9 DD 21 00 00   [14]  768 	ld	ix,#0
+   04AD DD 39         [15]  769 	add	ix,sp
+   04AF 21 D7 FF      [10]  770 	ld	hl, #-41
+   04B2 39            [11]  771 	add	hl, sp
+   04B3 F9            [ 6]  772 	ld	sp, hl
+                            773 ;src/main.c:121: TEntity logo = {
+   04B4 21 00 00      [10]  774 	ld	hl, #0x0000
+   04B7 39            [11]  775 	add	hl, sp
+   04B8 01r00r00      [10]  776 	ld	bc, #_src_pic+0
+   04BB 71            [ 7]  777 	ld	(hl), c
+   04BC 23            [ 6]  778 	inc	hl
+   04BD 70            [ 7]  779 	ld	(hl), b
+   04BE 21 00 00      [10]  780 	ld	hl, #0x0000
+   04C1 39            [11]  781 	add	hl, sp
+   04C2 4D            [ 4]  782 	ld	c, l
+   04C3 44            [ 4]  783 	ld	b, h
+   04C4 21 02 00      [10]  784 	ld	hl, #0x0002
+   04C7 09            [11]  785 	add	hl,bc
+   04C8 DD 75 F9      [19]  786 	ld	-7 (ix), l
+   04CB DD 74 FA      [19]  787 	ld	-6 (ix), h
+   04CE 36 00         [10]  788 	ld	(hl), #0x00
+   04D0 23            [ 6]  789 	inc	hl
+   04D1 36 C0         [10]  790 	ld	(hl), #0xc0
+   04D3 FD 21 04 00   [14]  791 	ld	iy, #0x0004
+   04D7 FD 09         [15]  792 	add	iy, bc
+   04D9 FD 36 00 00   [19]  793 	ld	0 (iy), #0x00
+   04DD 21 05 00      [10]  794 	ld	hl, #0x0005
+   04E0 09            [11]  795 	add	hl,bc
+   04E1 EB            [ 4]  796 	ex	de,hl
+   04E2 AF            [ 4]  797 	xor	a, a
+   04E3 12            [ 7]  798 	ld	(de), a
+   04E4 21 06 00      [10]  799 	ld	hl, #0x0006
+   04E7 09            [11]  800 	add	hl,bc
+   04E8 DD 75 F7      [19]  801 	ld	-9 (ix), l
+   04EB DD 74 F8      [19]  802 	ld	-8 (ix), h
+   04EE 36 32         [10]  803 	ld	(hl), #0x32
+   04F0 21 07 00      [10]  804 	ld	hl, #0x0007
+   04F3 09            [11]  805 	add	hl,bc
+   04F4 DD 75 FE      [19]  806 	ld	-2 (ix), l
+   04F7 DD 74 FF      [19]  807 	ld	-1 (ix), h
+   04FA 36 64         [10]  808 	ld	(hl), #0x64
+   04FC 21 08 00      [10]  809 	ld	hl, #0x0008
+   04FF 09            [11]  810 	add	hl, bc
+   0500 36 33         [10]  811 	ld	(hl), #0x33
+   0502 23            [ 6]  812 	inc	hl
+   0503 36 33         [10]  813 	ld	(hl), #0x33
+   0505 23            [ 6]  814 	inc	hl
+   0506 36 33         [10]  815 	ld	(hl), #0x33
+   0508 23            [ 6]  816 	inc	hl
+   0509 36 3F         [10]  817 	ld	(hl), #0x3f
+   050B 21 0C 00      [10]  818 	ld	hl, #0x000c
+   050E 09            [11]  819 	add	hl, bc
+   050F AF            [ 4]  820 	xor	a, a
+   0510 77            [ 7]  821 	ld	(hl), a
+   0511 23            [ 6]  822 	inc	hl
+   0512 77            [ 7]  823 	ld	(hl), a
+   0513 23            [ 6]  824 	inc	hl
+   0514 36 00         [10]  825 	ld	(hl), #0x00
+   0516 23            [ 6]  826 	inc	hl
+   0517 36 BF         [10]  827 	ld	(hl), #0xbf
+   0519 21 10 00      [10]  828 	ld	hl, #0x0010
+   051C 09            [11]  829 	add	hl, bc
+   051D AF            [ 4]  830 	xor	a, a
+   051E 77            [ 7]  831 	ld	(hl), a
+   051F 23            [ 6]  832 	inc	hl
+   0520 77            [ 7]  833 	ld	(hl), a
+   0521 23            [ 6]  834 	inc	hl
+   0522 AF            [ 4]  835 	xor	a, a
+   0523 77            [ 7]  836 	ld	(hl), a
+   0524 23            [ 6]  837 	inc	hl
+   0525 77            [ 7]  838 	ld	(hl), a
+   0526 21 14 00      [10]  839 	ld	hl, #0x0014
+   0529 09            [11]  840 	add	hl, bc
+   052A AF            [ 4]  841 	xor	a, a
+   052B 77            [ 7]  842 	ld	(hl), a
+   052C 23            [ 6]  843 	inc	hl
+   052D 77            [ 7]  844 	ld	(hl), a
+   052E 23            [ 6]  845 	inc	hl
+   052F AF            [ 4]  846 	xor	a, a
+   0530 77            [ 7]  847 	ld	(hl), a
+   0531 23            [ 6]  848 	inc	hl
+   0532 77            [ 7]  849 	ld	(hl), a
+   0533 21 18 00      [10]  850 	ld	hl, #0x0018
+   0536 09            [11]  851 	add	hl, bc
+   0537 AF            [ 4]  852 	xor	a, a
+   0538 77            [ 7]  853 	ld	(hl), a
+   0539 23            [ 6]  854 	inc	hl
+   053A 77            [ 7]  855 	ld	(hl), a
+   053B 23            [ 6]  856 	inc	hl
+   053C 36 80         [10]  857 	ld	(hl), #0x80
+   053E 23            [ 6]  858 	inc	hl
+   053F 36 3F         [10]  859 	ld	(hl), #0x3f
+   0541 21 1C 00      [10]  860 	ld	hl, #0x001c
+   0544 09            [11]  861 	add	hl, bc
+   0545 AF            [ 4]  862 	xor	a, a
+   0546 77            [ 7]  863 	ld	(hl), a
+   0547 23            [ 6]  864 	inc	hl
+   0548 77            [ 7]  865 	ld	(hl), a
+   0549 23            [ 6]  866 	inc	hl
+   054A 36 80         [10]  867 	ld	(hl), #0x80
+   054C 23            [ 6]  868 	inc	hl
+   054D 36 3F         [10]  869 	ld	(hl), #0x3f
+                            870 ;src/main.c:131: screenPtr=cpct_getScreenPtr(CPCT_VMEM_START, logo.x, 2*logo.y + logo.height+10 );
+   054F 1A            [ 7]  871 	ld	a, (de)
+   0550 87            [ 4]  872 	add	a, a
+   0551 5F            [ 4]  873 	ld	e, a
+   0552 DD 6E FE      [19]  874 	ld	l,-2 (ix)
+   0555 DD 66 FF      [19]  875 	ld	h,-1 (ix)
+   0558 6E            [ 7]  876 	ld	l, (hl)
+   0559 7B            [ 4]  877 	ld	a, e
+   055A 85            [ 4]  878 	add	a, l
+   055B C6 0A         [ 7]  879 	add	a, #0x0a
+   055D FD 56 00      [19]  880 	ld	d, 0 (iy)
+   0560 C5            [11]  881 	push	bc
+   0561 F5            [11]  882 	push	af
+   0562 33            [ 6]  883 	inc	sp
+   0563 D5            [11]  884 	push	de
+   0564 33            [ 6]  885 	inc	sp
+   0565 21 00 C0      [10]  886 	ld	hl, #0xc000
+   0568 E5            [11]  887 	push	hl
+   0569 CDr00r00      [17]  888 	call	_cpct_getScreenPtr
+   056C C1            [10]  889 	pop	bc
+                            890 ;src/main.c:134: g_message.videopos = CPCT_VMEM_START + 160*90;
+   056D 21 40 F8      [10]  891 	ld	hl, #0xf840
+   0570 22r00r00      [16]  892 	ld	(_g_message), hl
+                            893 ;src/main.c:135: g_message.str[0]   = '\0';
+   0573 21r02r00      [10]  894 	ld	hl, #(_g_message + 0x0002)
+   0576 36 00         [10]  895 	ld	(hl), #0x00
+                            896 ;src/main.c:136: g_message.time     = 0;
+   0578 21r16r00      [10]  897 	ld	hl, #(_g_message + 0x0016)
+   057B 36 00         [10]  898 	ld	(hl), #0x00
+                            899 ;src/main.c:140: g_gravity = 0.0;
+   057D FD 21r00r00   [14]  900 	ld	iy, #_g_gravity
+   0581 FD 36 00 00   [19]  901 	ld	0 (iy), #0x00
+   0585 FD 36 01 00   [19]  902 	ld	1 (iy), #0x00
+   0589 FD 36 02 00   [19]  903 	ld	2 (iy), #0x00
+   058D FD 36 03 00   [19]  904 	ld	3 (iy), #0x00
+                            905 ;src/main.c:143: cpct_disableFirmware();
+   0591 C5            [11]  906 	push	bc
+   0592 CDr00r00      [17]  907 	call	_cpct_disableFirmware
+   0595 21 10 00      [10]  908 	ld	hl, #0x0010
+   0598 E5            [11]  909 	push	hl
+   0599 21r00r00      [10]  910 	ld	hl, #_og_palette
+   059C E5            [11]  911 	push	hl
+   059D CDr00r00      [17]  912 	call	_cpct_fw2hw
+   05A0 C1            [10]  913 	pop	bc
+                            914 ;src/main.c:147: cpct_setBorder(og_palette[0]);   // Set the border
+   05A1 21r00r00      [10]  915 	ld	hl, #_og_palette + 0
+   05A4 56            [ 7]  916 	ld	d, (hl)
+   05A5 C5            [11]  917 	push	bc
+   05A6 1E 10         [ 7]  918 	ld	e, #0x10
+   05A8 D5            [11]  919 	push	de
+   05A9 CDr00r00      [17]  920 	call	_cpct_setPALColour
+   05AC 21 10 00      [10]  921 	ld	hl, #0x0010
+   05AF E5            [11]  922 	push	hl
+   05B0 21r00r00      [10]  923 	ld	hl, #_og_palette
+   05B3 E5            [11]  924 	push	hl
+   05B4 CDr00r00      [17]  925 	call	_cpct_setPalette
+   05B7 2E 00         [ 7]  926 	ld	l, #0x00
+   05B9 CDr00r00      [17]  927 	call	_cpct_setVideoMode
+   05BC C1            [10]  928 	pop	bc
+                            929 ;src/main.c:156: while(1) {
+   05BD DD 36 FC 32   [19]  930 	ld	-4 (ix), #0x32
+   05C1 DD 36 FD 00   [19]  931 	ld	-3 (ix), #0x00
+   05C5                     932 00124$:
+                            933 ;src/main.c:161: updateEntities(&logo, ax, ay);
+   05C5 59            [ 4]  934 	ld	e, c
+   05C6 50            [ 4]  935 	ld	d, b
+   05C7 C5            [11]  936 	push	bc
+   05C8 21 00 00      [10]  937 	ld	hl, #0x0000
+   05CB E5            [11]  938 	push	hl
+   05CC 21 00 00      [10]  939 	ld	hl, #0x0000
+   05CF E5            [11]  940 	push	hl
+   05D0 21 00 00      [10]  941 	ld	hl, #0x0000
+   05D3 E5            [11]  942 	push	hl
+   05D4 21 00 00      [10]  943 	ld	hl, #0x0000
+   05D7 E5            [11]  944 	push	hl
+   05D8 D5            [11]  945 	push	de
+   05D9 CDr00r00      [17]  946 	call	_updateEntities
+   05DC 21 0A 00      [10]  947 	ld	hl, #10
+   05DF 39            [11]  948 	add	hl, sp
+   05E0 F9            [ 6]  949 	ld	sp, hl
+   05E1 C1            [10]  950 	pop	bc
+                            951 ;src/main.c:164: if (frameCount==0) {
+   05E2 FD 21r00r00   [14]  952 	ld	iy, #_frameCount
+   05E6 FD 7E 01      [19]  953 	ld	a, 1 (iy)
+   05E9 FD B6 00      [19]  954 	or	a,0 (iy)
+   05EC CAr23r07      [10]  955 	jp	Z, 00122$
+                            956 ;src/main.c:180: else if (frameCount < EFFECT_1) {
+   05EF ED 5Br2Cr01   [20]  957 	ld	de, (_EFFECT_1)
+   05F3 FD 7E 00      [19]  958 	ld	a, 0 (iy)
+   05F6 93            [ 4]  959 	sub	a, e
+   05F7 FD 7E 01      [19]  960 	ld	a, 1 (iy)
+   05FA 9A            [ 4]  961 	sbc	a, d
+   05FB E2r00r06      [10]  962 	jp	PO, 00164$
+   05FE EE 80         [ 7]  963 	xor	a, #0x80
+   0600                     964 00164$:
+   0600 F2r3Cr06      [10]  965 	jp	P, 00118$
+                            966 ;src/main.c:181: cpct_drawSprite(logo.sprite, logo.videopos, logo.width, logo.height);
+   0603 DD 6E FE      [19]  967 	ld	l,-2 (ix)
+   0606 DD 66 FF      [19]  968 	ld	h,-1 (ix)
+   0609 7E            [ 7]  969 	ld	a, (hl)
+   060A DD 6E F7      [19]  970 	ld	l,-9 (ix)
+   060D DD 66 F8      [19]  971 	ld	h,-8 (ix)
+   0610 F5            [11]  972 	push	af
+   0611 7E            [ 7]  973 	ld	a, (hl)
+   0612 DD 77 FB      [19]  974 	ld	-5 (ix), a
+   0615 F1            [10]  975 	pop	af
+   0616 DD 6E F9      [19]  976 	ld	l,-7 (ix)
+   0619 DD 66 FA      [19]  977 	ld	h,-6 (ix)
+   061C 5E            [ 7]  978 	ld	e, (hl)
+   061D 23            [ 6]  979 	inc	hl
+   061E 56            [ 7]  980 	ld	d, (hl)
+   061F 69            [ 4]  981 	ld	l, c
+   0620 60            [ 4]  982 	ld	h, b
+   0621 F5            [11]  983 	push	af
+   0622 7E            [ 7]  984 	ld	a, (hl)
+   0623 23            [ 6]  985 	inc	hl
+   0624 66            [ 7]  986 	ld	h, (hl)
+   0625 6F            [ 4]  987 	ld	l, a
+   0626 F1            [10]  988 	pop	af
+   0627 E5            [11]  989 	push	hl
+   0628 FD E1         [14]  990 	pop	iy
+   062A C5            [11]  991 	push	bc
+   062B F5            [11]  992 	push	af
+   062C 33            [ 6]  993 	inc	sp
+   062D DD 7E FB      [19]  994 	ld	a, -5 (ix)
+   0630 F5            [11]  995 	push	af
+   0631 33            [ 6]  996 	inc	sp
+   0632 D5            [11]  997 	push	de
+   0633 FD E5         [15]  998 	push	iy
+   0635 CDr00r00      [17]  999 	call	_cpct_drawSprite
+   0638 C1            [10] 1000 	pop	bc
+   0639 C3r23r07      [10] 1001 	jp	00122$
+   063C                    1002 00118$:
+                           1003 ;src/main.c:183: } else if (frameCount == EFFECT_1) {
+   063C FD 21r00r00   [14] 1004 	ld	iy, #_frameCount
+   0640 FD 7E 00      [19] 1005 	ld	a, 0 (iy)
+   0643 93            [ 4] 1006 	sub	a, e
+   0644 20 18         [12] 1007 	jr	NZ,00115$
+   0646 FD 7E 01      [19] 1008 	ld	a, 1 (iy)
+   0649 92            [ 4] 1009 	sub	a, d
+   064A 20 12         [12] 1010 	jr	NZ,00115$
+                           1011 ;src/main.c:184: cpct_clearScreen(0x00);
+   064C C5            [11] 1012 	push	bc
+   064D 21 00 40      [10] 1013 	ld	hl, #0x4000
+   0650 E5            [11] 1014 	push	hl
+   0651 AF            [ 4] 1015 	xor	a, a
+   0652 F5            [11] 1016 	push	af
+   0653 33            [ 6] 1017 	inc	sp
+   0654 26 C0         [ 7] 1018 	ld	h, #0xc0
+   0656 E5            [11] 1019 	push	hl
+   0657 CDr00r00      [17] 1020 	call	_cpct_memset
+   065A C1            [10] 1021 	pop	bc
+   065B C3r23r07      [10] 1022 	jp	00122$
+   065E                    1023 00115$:
+                           1024 ;src/main.c:186: else if (frameCount < EFFECT_2) {
+   065E ED 5Br2Er01   [20] 1025 	ld	de, (_EFFECT_2)
+   0662 FD 21r00r00   [14] 1026 	ld	iy, #_frameCount
+   0666 FD 7E 00      [19] 1027 	ld	a, 0 (iy)
+   0669 93            [ 4] 1028 	sub	a, e
+   066A FD 7E 01      [19] 1029 	ld	a, 1 (iy)
+   066D 9A            [ 4] 1030 	sbc	a, d
+   066E E2r73r06      [10] 1031 	jp	PO, 00167$
+   0671 EE 80         [ 7] 1032 	xor	a, #0x80
+   0673                    1033 00167$:
+   0673 F2rC5r06      [10] 1034 	jp	P, 00112$
+                           1035 ;src/main.c:187: drawSpriteWithSinOffset(&logo, frameCount, sinStart);
+   0676 59            [ 4] 1036 	ld	e, c
+   0677 50            [ 4] 1037 	ld	d, b
+   0678 C5            [11] 1038 	push	bc
+   0679 DD 6E FC      [19] 1039 	ld	l,-4 (ix)
+   067C DD 66 FD      [19] 1040 	ld	h,-3 (ix)
+   067F E5            [11] 1041 	push	hl
+   0680 2Ar00r00      [16] 1042 	ld	hl, (_frameCount)
+   0683 E5            [11] 1043 	push	hl
+   0684 D5            [11] 1044 	push	de
+   0685 CDr3Br01      [17] 1045 	call	_drawSpriteWithSinOffset
+   0688 21 06 00      [10] 1046 	ld	hl, #6
+   068B 39            [11] 1047 	add	hl, sp
+   068C F9            [ 6] 1048 	ld	sp, hl
+   068D C1            [10] 1049 	pop	bc
+                           1050 ;src/main.c:188: if (sinStart>0) {
+   068E AF            [ 4] 1051 	xor	a, a
+   068F DD BE FC      [19] 1052 	cp	a, -4 (ix)
+   0692 DD 9E FD      [19] 1053 	sbc	a, -3 (ix)
+   0695 E2r9Ar06      [10] 1054 	jp	PO, 00168$
+   0698 EE 80         [ 7] 1055 	xor	a, #0x80
+   069A                    1056 00168$:
+   069A F2rAAr06      [10] 1057 	jp	P, 00102$
+                           1058 ;src/main.c:189: sinStart--;
+   069D DD 6E FC      [19] 1059 	ld	l,-4 (ix)
+   06A0 DD 66 FD      [19] 1060 	ld	h,-3 (ix)
+   06A3 2B            [ 6] 1061 	dec	hl
+   06A4 DD 75 FC      [19] 1062 	ld	-4 (ix), l
+   06A7 DD 74 FD      [19] 1063 	ld	-3 (ix), h
+   06AA                    1064 00102$:
+                           1065 ;src/main.c:191: if (sinStart==5) {
+   06AA DD 7E FC      [19] 1066 	ld	a, -4 (ix)
+   06AD D6 05         [ 7] 1067 	sub	a, #0x05
+   06AF DD B6 FD      [19] 1068 	or	a, -3 (ix)
+   06B2 20 6F         [12] 1069 	jr	NZ,00122$
+                           1070 ;src/main.c:192: cpct_clearScreen(0x00);
+   06B4 C5            [11] 1071 	push	bc
+   06B5 21 00 40      [10] 1072 	ld	hl, #0x4000
+   06B8 E5            [11] 1073 	push	hl
+   06B9 AF            [ 4] 1074 	xor	a, a
+   06BA F5            [11] 1075 	push	af
+   06BB 33            [ 6] 1076 	inc	sp
+   06BC 26 C0         [ 7] 1077 	ld	h, #0xc0
+   06BE E5            [11] 1078 	push	hl
+   06BF CDr00r00      [17] 1079 	call	_cpct_memset
+   06C2 C1            [10] 1080 	pop	bc
+   06C3 18 5E         [12] 1081 	jr	00122$
+   06C5                    1082 00112$:
+                           1083 ;src/main.c:195: else if (frameCount == EFFECT_2) {
+   06C5 FD 21r00r00   [14] 1084 	ld	iy, #_frameCount
+   06C9 FD 7E 00      [19] 1085 	ld	a, 0 (iy)
+   06CC 93            [ 4] 1086 	sub	a, e
+   06CD 20 17         [12] 1087 	jr	NZ,00109$
+   06CF FD 7E 01      [19] 1088 	ld	a, 1 (iy)
+   06D2 92            [ 4] 1089 	sub	a, d
+   06D3 20 11         [12] 1090 	jr	NZ,00109$
+                           1091 ;src/main.c:196: cpct_clearScreen(0x00);
+   06D5 C5            [11] 1092 	push	bc
+   06D6 21 00 40      [10] 1093 	ld	hl, #0x4000
+   06D9 E5            [11] 1094 	push	hl
+   06DA AF            [ 4] 1095 	xor	a, a
+   06DB F5            [11] 1096 	push	af
+   06DC 33            [ 6] 1097 	inc	sp
+   06DD 26 C0         [ 7] 1098 	ld	h, #0xc0
+   06DF E5            [11] 1099 	push	hl
+   06E0 CDr00r00      [17] 1100 	call	_cpct_memset
+   06E3 C1            [10] 1101 	pop	bc
+   06E4 18 3D         [12] 1102 	jr	00122$
+   06E6                    1103 00109$:
+                           1104 ;src/main.c:198: else if (frameCount < EFFECT_3) {
+   06E6 ED 5Br30r01   [20] 1105 	ld	de, (_EFFECT_3)
+   06EA FD 21r00r00   [14] 1106 	ld	iy, #_frameCount
+   06EE FD 7E 00      [19] 1107 	ld	a, 0 (iy)
+   06F1 93            [ 4] 1108 	sub	a, e
+   06F2 FD 7E 01      [19] 1109 	ld	a, 1 (iy)
+   06F5 9A            [ 4] 1110 	sbc	a, d
+   06F6 E2rFBr06      [10] 1111 	jp	PO, 00173$
+   06F9 EE 80         [ 7] 1112 	xor	a, #0x80
+   06FB                    1113 00173$:
+   06FB F2r0Er07      [10] 1114 	jp	P, 00106$
+                           1115 ;src/main.c:200: drawSpriteWithSinOffsetX(&logo, frameCount);
+   06FE 59            [ 4] 1116 	ld	e, c
+   06FF 50            [ 4] 1117 	ld	d, b
+   0700 C5            [11] 1118 	push	bc
+   0701 2Ar00r00      [16] 1119 	ld	hl, (_frameCount)
+   0704 E5            [11] 1120 	push	hl
+   0705 D5            [11] 1121 	push	de
+   0706 CDrE4r02      [17] 1122 	call	_drawSpriteWithSinOffsetX
+   0709 F1            [10] 1123 	pop	af
+   070A F1            [10] 1124 	pop	af
+   070B C1            [10] 1125 	pop	bc
+   070C 18 15         [12] 1126 	jr	00122$
+   070E                    1127 00106$:
+                           1128 ;src/main.c:203: cpct_clearScreen(0x00);
+   070E C5            [11] 1129 	push	bc
+   070F 21 00 40      [10] 1130 	ld	hl, #0x4000
+   0712 E5            [11] 1131 	push	hl
+   0713 AF            [ 4] 1132 	xor	a, a
+   0714 F5            [11] 1133 	push	af
+   0715 33            [ 6] 1134 	inc	sp
+   0716 26 C0         [ 7] 1135 	ld	h, #0xc0
+   0718 E5            [11] 1136 	push	hl
+   0719 CDr00r00      [17] 1137 	call	_cpct_memset
+   071C C1            [10] 1138 	pop	bc
+                           1139 ;src/main.c:204: frameCount=0;
+   071D 21 00 00      [10] 1140 	ld	hl, #0x0000
+   0720 22r00r00      [16] 1141 	ld	(_frameCount), hl
+   0723                    1142 00122$:
+                           1143 ;src/main.c:207: frameCount++;
+   0723 FD 21r00r00   [14] 1144 	ld	iy, #_frameCount
+   0727 FD 34 00      [23] 1145 	inc	0 (iy)
+   072A C2rC5r05      [10] 1146 	jp	NZ,00124$
+   072D FD 34 01      [23] 1147 	inc	1 (iy)
+   0730 C3rC5r05      [10] 1148 	jp	00124$
+                           1149 	.area _CODE
+                           1150 	.area _INITIALIZER
+   0000                    1151 __xinit__frameCount:
+   0000 00 00              1152 	.dw #0x0000
+                           1153 	.area _CABS (ABS)

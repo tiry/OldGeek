@@ -1,0 +1,253 @@
+                              1 ;--------------------------------------------------------
+                              2 ; File Created by SDCC : free open source ANSI-C Compiler
+                              3 ; Version 3.6.8 #9946 (Linux)
+                              4 ;--------------------------------------------------------
+                              5 	.module message
+                              6 	.optsdcc -mz80
+                              7 	
+                              8 ;--------------------------------------------------------
+                              9 ; Public variables in this module
+                             10 ;--------------------------------------------------------
+                             11 	.globl _cpct_drawStringM0
+                             12 	.globl _g_message
+                             13 	.globl _drawMessage
+                             14 	.globl _strcpy
+                             15 	.globl _concatNum
+                             16 ;--------------------------------------------------------
+                             17 ; special function registers
+                             18 ;--------------------------------------------------------
+                             19 ;--------------------------------------------------------
+                             20 ; ram data
+                             21 ;--------------------------------------------------------
+                             22 	.area _DATA
+   0000                      23 _g_message::
+   0000                      24 	.ds 23
+                             25 ;--------------------------------------------------------
+                             26 ; ram data
+                             27 ;--------------------------------------------------------
+                             28 	.area _INITIALIZED
+                             29 ;--------------------------------------------------------
+                             30 ; absolute external ram data
+                             31 ;--------------------------------------------------------
+                             32 	.area _DABS (ABS)
+                             33 ;--------------------------------------------------------
+                             34 ; global & static initialisations
+                             35 ;--------------------------------------------------------
+                             36 	.area _HOME
+                             37 	.area _GSINIT
+                             38 	.area _GSFINAL
+                             39 	.area _GSINIT
+                             40 ;--------------------------------------------------------
+                             41 ; Home
+                             42 ;--------------------------------------------------------
+                             43 	.area _HOME
+                             44 	.area _HOME
+                             45 ;--------------------------------------------------------
+                             46 ; code
+                             47 ;--------------------------------------------------------
+                             48 	.area _CODE
+                             49 ;src/msg/message.c:26: void drawMessage() {
+                             50 ;	---------------------------------
+                             51 ; Function drawMessage
+                             52 ; ---------------------------------
+   0000                      53 _drawMessage::
+   0000 DD E5         [15]   54 	push	ix
+   0002 DD 21 00 00   [14]   55 	ld	ix,#0
+   0006 DD 39         [15]   56 	add	ix,sp
+   0008 F5            [11]   57 	push	af
+                             58 ;src/msg/message.c:28: if (g_message.time > 1) {
+   0009 01r00r00      [10]   59 	ld	bc, #_g_message+0
+   000C 21r16r00      [10]   60 	ld	hl, #(_g_message + 0x0016) + 0
+   000F 5E            [ 7]   61 	ld	e, (hl)
+                             62 ;src/msg/message.c:30: cpct_drawStringM0(g_message.str, g_message.videopos, 2, 0);
+                             63 ;src/msg/message.c:28: if (g_message.time > 1) {
+   0010 3E 01         [ 7]   64 	ld	a, #0x01
+   0012 93            [ 4]   65 	sub	a, e
+   0013 30 21         [12]   66 	jr	NC,00104$
+                             67 ;src/msg/message.c:30: cpct_drawStringM0(g_message.str, g_message.videopos, 2, 0);
+   0015 69            [ 4]   68 	ld	l, c
+   0016 60            [ 4]   69 	ld	h, b
+   0017 4E            [ 7]   70 	ld	c, (hl)
+   0018 23            [ 6]   71 	inc	hl
+   0019 46            [ 7]   72 	ld	b, (hl)
+   001A 21 02 00      [10]   73 	ld	hl, #0x0002
+   001D E5            [11]   74 	push	hl
+   001E C5            [11]   75 	push	bc
+   001F 21r02r00      [10]   76 	ld	hl, #(_g_message + 0x0002)
+   0022 E5            [11]   77 	push	hl
+   0023 CDr00r00      [17]   78 	call	_cpct_drawStringM0
+   0026 21 06 00      [10]   79 	ld	hl, #6
+   0029 39            [11]   80 	add	hl, sp
+   002A F9            [ 6]   81 	ld	sp, hl
+                             82 ;src/msg/message.c:31: g_message.time--;
+   002B 21r16r00      [10]   83 	ld	hl, #(_g_message + 0x0016) + 0
+   002E 4E            [ 7]   84 	ld	c, (hl)
+   002F 0D            [ 4]   85 	dec	c
+   0030 21r16r00      [10]   86 	ld	hl, #(_g_message + 0x0016)
+   0033 71            [ 7]   87 	ld	(hl), c
+   0034 18 25         [12]   88 	jr	00106$
+   0036                      89 00104$:
+                             90 ;src/msg/message.c:32: } else if (g_message.time > 0) {
+   0036 7B            [ 4]   91 	ld	a, e
+   0037 B7            [ 4]   92 	or	a, a
+   0038 28 21         [12]   93 	jr	Z,00106$
+                             94 ;src/msg/message.c:34: cpct_drawStringM0(g_message.str, g_message.videopos, 0, 0);
+   003A 0A            [ 7]   95 	ld	a, (bc)
+   003B DD 77 FE      [19]   96 	ld	-2 (ix), a
+   003E 03            [ 6]   97 	inc	bc
+   003F 0A            [ 7]   98 	ld	a, (bc)
+   0040 DD 77 FF      [19]   99 	ld	-1 (ix), a
+   0043 C1            [10]  100 	pop	bc
+   0044 C5            [11]  101 	push	bc
+   0045 21 00 00      [10]  102 	ld	hl, #0x0000
+   0048 E5            [11]  103 	push	hl
+   0049 C5            [11]  104 	push	bc
+   004A 21r02r00      [10]  105 	ld	hl, #(_g_message + 0x0002)
+   004D E5            [11]  106 	push	hl
+   004E CDr00r00      [17]  107 	call	_cpct_drawStringM0
+   0051 21 06 00      [10]  108 	ld	hl, #6
+   0054 39            [11]  109 	add	hl, sp
+   0055 F9            [ 6]  110 	ld	sp, hl
+                            111 ;src/msg/message.c:35: g_message.time=0;
+   0056 21r16r00      [10]  112 	ld	hl, #(_g_message + 0x0016)
+   0059 36 00         [10]  113 	ld	(hl), #0x00
+   005B                     114 00106$:
+   005B DD F9         [10]  115 	ld	sp, ix
+   005D DD E1         [14]  116 	pop	ix
+   005F C9            [10]  117 	ret
+                            118 ;src/msg/message.c:42: void strcpy(i8* to, const i8* from){
+                            119 ;	---------------------------------
+                            120 ; Function strcpy
+                            121 ; ---------------------------------
+   0060                     122 _strcpy::
+                            123 ;src/msg/message.c:43: while (*to++ = *from++);
+   0060 21 04 00      [10]  124 	ld	hl, #4
+   0063 39            [11]  125 	add	hl, sp
+   0064 4E            [ 7]  126 	ld	c, (hl)
+   0065 23            [ 6]  127 	inc	hl
+   0066 46            [ 7]  128 	ld	b, (hl)
+   0067 21 02 00      [10]  129 	ld	hl, #2
+   006A 39            [11]  130 	add	hl, sp
+   006B 5E            [ 7]  131 	ld	e, (hl)
+   006C 23            [ 6]  132 	inc	hl
+   006D 56            [ 7]  133 	ld	d, (hl)
+   006E                     134 00101$:
+   006E 0A            [ 7]  135 	ld	a, (bc)
+   006F 03            [ 6]  136 	inc	bc
+   0070 12            [ 7]  137 	ld	(de), a
+   0071 13            [ 6]  138 	inc	de
+   0072 B7            [ 4]  139 	or	a, a
+   0073 20 F9         [12]  140 	jr	NZ,00101$
+   0075 C9            [10]  141 	ret
+                            142 ;src/msg/message.c:50: void concatNum (i8* to, i8 num) {
+                            143 ;	---------------------------------
+                            144 ; Function concatNum
+                            145 ; ---------------------------------
+   0076                     146 _concatNum::
+   0076 DD E5         [15]  147 	push	ix
+   0078 DD 21 00 00   [14]  148 	ld	ix,#0
+   007C DD 39         [15]  149 	add	ix,sp
+   007E 21 FA FF      [10]  150 	ld	hl, #-6
+   0081 39            [11]  151 	add	hl, sp
+   0082 F9            [ 6]  152 	ld	sp, hl
+                            153 ;src/msg/message.c:51: i8 digits[5] = { 32, 48, 48, 48, 0 };
+   0083 21 01 00      [10]  154 	ld	hl, #0x0001
+   0086 39            [11]  155 	add	hl, sp
+   0087 4D            [ 4]  156 	ld	c,l
+   0088 44            [ 4]  157 	ld	b,h
+   0089 36 20         [10]  158 	ld	(hl),#0x20
+   008B 69            [ 4]  159 	ld	l, c
+   008C 60            [ 4]  160 	ld	h, b
+   008D 23            [ 6]  161 	inc	hl
+   008E 36 30         [10]  162 	ld	(hl), #0x30
+   0090 69            [ 4]  163 	ld	l, c
+   0091 60            [ 4]  164 	ld	h, b
+   0092 23            [ 6]  165 	inc	hl
+   0093 23            [ 6]  166 	inc	hl
+   0094 36 30         [10]  167 	ld	(hl), #0x30
+   0096 69            [ 4]  168 	ld	l, c
+   0097 60            [ 4]  169 	ld	h, b
+   0098 23            [ 6]  170 	inc	hl
+   0099 23            [ 6]  171 	inc	hl
+   009A 23            [ 6]  172 	inc	hl
+   009B 36 30         [10]  173 	ld	(hl), #0x30
+   009D 21 04 00      [10]  174 	ld	hl, #0x0004
+   00A0 09            [11]  175 	add	hl, bc
+   00A1 36 00         [10]  176 	ld	(hl), #0x00
+                            177 ;src/msg/message.c:55: if (num < 0) {
+   00A3 DD CB 06 7E   [20]  178 	bit	7, 6 (ix)
+   00A7 28 0A         [12]  179 	jr	Z,00102$
+                            180 ;src/msg/message.c:56: unum = -num;
+   00A9 AF            [ 4]  181 	xor	a, a
+   00AA DD 96 06      [19]  182 	sub	a, 6 (ix)
+   00AD 57            [ 4]  183 	ld	d, a
+                            184 ;src/msg/message.c:57: digits[0]=45;
+   00AE 3E 2D         [ 7]  185 	ld	a, #0x2d
+   00B0 02            [ 7]  186 	ld	(bc), a
+   00B1 18 03         [12]  187 	jr	00113$
+   00B3                     188 00102$:
+                            189 ;src/msg/message.c:59: unum = num;
+   00B3 DD 56 06      [19]  190 	ld	d, 6 (ix)
+                            191 ;src/msg/message.c:63: for (d=3; d != 0; --d) {
+   00B6                     192 00113$:
+   00B6 1E 03         [ 7]  193 	ld	e, #0x03
+   00B8                     194 00106$:
+                            195 ;src/msg/message.c:64: u8 r=unum % 10;
+   00B8 C5            [11]  196 	push	bc
+   00B9 D5            [11]  197 	push	de
+   00BA 3E 0A         [ 7]  198 	ld	a, #0x0a
+   00BC F5            [11]  199 	push	af
+   00BD 33            [ 6]  200 	inc	sp
+   00BE D5            [11]  201 	push	de
+   00BF 33            [ 6]  202 	inc	sp
+   00C0 CDr00r00      [17]  203 	call	__moduchar
+   00C3 F1            [10]  204 	pop	af
+   00C4 D1            [10]  205 	pop	de
+                            206 ;src/msg/message.c:65: unum /= 10;
+   00C5 DD 75 FA      [19]  207 	ld	-6 (ix), l
+   00C8 D5            [11]  208 	push	de
+   00C9 3E 0A         [ 7]  209 	ld	a, #0x0a
+   00CB F5            [11]  210 	push	af
+   00CC 33            [ 6]  211 	inc	sp
+   00CD D5            [11]  212 	push	de
+   00CE 33            [ 6]  213 	inc	sp
+   00CF CDr00r00      [17]  214 	call	__divuchar
+   00D2 F1            [10]  215 	pop	af
+   00D3 D1            [10]  216 	pop	de
+   00D4 C1            [10]  217 	pop	bc
+   00D5 55            [ 4]  218 	ld	d, l
+                            219 ;src/msg/message.c:66: digits[d]=48 + r;
+   00D6 6B            [ 4]  220 	ld	l,e
+   00D7 26 00         [ 7]  221 	ld	h,#0x00
+   00D9 09            [11]  222 	add	hl, bc
+   00DA DD 7E FA      [19]  223 	ld	a, -6 (ix)
+   00DD C6 30         [ 7]  224 	add	a, #0x30
+   00DF 77            [ 7]  225 	ld	(hl), a
+                            226 ;src/msg/message.c:63: for (d=3; d != 0; --d) {
+   00E0 1D            [ 4]  227 	dec e
+   00E1 20 D5         [12]  228 	jr	NZ,00106$
+                            229 ;src/msg/message.c:71: for (d=0; d<5; d++){
+   00E3 DD 5E 04      [19]  230 	ld	e, 4 (ix)
+   00E6 DD 56 05      [19]  231 	ld	d, 5 (ix)
+   00E9 D5            [11]  232 	push	de
+   00EA FD E1         [14]  233 	pop	iy
+   00EC 1E 00         [ 7]  234 	ld	e, #0x00
+   00EE                     235 00108$:
+                            236 ;src/msg/message.c:72: *to++ = digits[d];
+   00EE 6B            [ 4]  237 	ld	l,e
+   00EF 26 00         [ 7]  238 	ld	h,#0x00
+   00F1 09            [11]  239 	add	hl, bc
+   00F2 56            [ 7]  240 	ld	d, (hl)
+   00F3 FD 72 00      [19]  241 	ld	0 (iy), d
+   00F6 FD 23         [10]  242 	inc	iy
+                            243 ;src/msg/message.c:71: for (d=0; d<5; d++){
+   00F8 1C            [ 4]  244 	inc	e
+   00F9 7B            [ 4]  245 	ld	a, e
+   00FA D6 05         [ 7]  246 	sub	a, #0x05
+   00FC 38 F0         [12]  247 	jr	C,00108$
+   00FE DD F9         [10]  248 	ld	sp, ix
+   0100 DD E1         [14]  249 	pop	ix
+   0102 C9            [10]  250 	ret
+                            251 	.area _CODE
+                            252 	.area _INITIALIZER
+                            253 	.area _CABS (ABS)

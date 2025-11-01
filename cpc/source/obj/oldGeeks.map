@@ -1,0 +1,235 @@
+ASxxxx Linker V03.00 + NoICE + sdld,  page 1.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000000  .__.ABS.                           _fs2ulong
+     00000000  l__CABS                         
+     00000000  l__DABS                         
+     00000000  l__GSFINAL                      
+     00000000  l__GSINIT                       
+     00000000  s__CABS                         
+     00000000  s__DABS                         
+     00000002  l__INITIALIZED                  
+     00000002  l__INITIALIZER                  
+     0000001B  l__DATA                         
+     00000C5A  l__HOME                         
+     0000270F  l__CODE                         
+     00004000  s__CODE                         
+     0000670F  s__DATA                         
+     0000672A  s__INITIALIZED                  
+     0000672C  s__HOME                         
+     00007386  s__GSFINAL                      
+     00007386  s__GSINIT                       
+     00007386  s__INITIALIZER                  
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 2.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004000    0000270F =        9999. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00004000  _checkUserInput                    main
+     0000412C  _EFFECT_1                          main
+     0000412E  _EFFECT_2                          main
+     00004130  _EFFECT_3                          main
+     0000413B  _drawSpriteWithSinOffset           main
+     000042E4  _drawSpriteWithSinOffsetX          main
+     000044A7  _main                              main
+     00004733  _drawMessage                       message
+     00004793  _strcpy                            message
+     000047A9  _concatNum                         message
+     00004836  _moveEntityX                       entities
+     00004983  _moveEntityY                       entities
+     00004A7C  _entityPhysicsUpdate               entities
+     00004CFB  _updateEntities                    entities
+     00004F30  _og_palette                        oldgeek
+     00004F40  _src_pic                           oldgeek
+     000062C8  _sin_table_2                       oldgeek
+     00006340  _sin_table                         oldgeek
+     000063B8  _cpct_setPalette                   cpct_video
+     000063CF  _cpct_isKeyPressed                 cpct_keyboard
+     000063CF  cpct_isKeyPressed_asm              cpct_keyboard
+     000063DB  _cpct_scanKeyboard_f               cpct_keyboard
+     000063DB  cpct_scanKeyboard_f_asm            cpct_keyboard
+     00006445  _cpct_setPALColour                 cpct_video
+     00006451  _cpct_drawStringM0                 cpct_strings
+     00006459  cpct_drawStringM0_asm              cpct_strings
+     00006475  _cpct_drawSprite                   cpct_sprites
+     0000651A  __moduchar                         
+     00006526  __moduint                          
+     00006531  _cpct_drawCharM0                   cpct_strings
+     0000653E  cpct_drawCharM0_asm                cpct_strings
+     000065BE  __divuint                          
+     000065C6  __divuchar                         
+     000065CD  __divu8                            
+     000065D0  __divu16                           
+     000065FF  _cpct_fw2hw                        cpct_video
+     00006612  _cpct_keyboardStatusBuffer         cpct_keyboard
+     0000661C  __mulint                           
+     00006622  __mul16                            
+     00006636  cpct_firmware2hw_colour            
+     00006651  _cpct_setVideoMode                 cpct_video
+     0000665F  dc_mode0_ct                        cpct_strings
+     0000666F  _cpct_memset                       cpct_memutils
+     0000667D  _cpct_disableFirmware              cpct_firmware
+     0000667D  _cpct_removeInterruptHandler       cpct_firmware
+     0000667D  cpct_disableFirmware_asm           cpct_firmware
+     0000667D  cpct_removeInterruptHandler_asm    cpct_firmware
+     0000668D  __modschar                         
+     0000669A  __modsint                          
+     000066A6  _cpct_mode_rom_status              cpct_firmware
+ASxxxx Linker V03.00 + NoICE + sdld,  page 3.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004000    0000270F =        9999. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000066A7  _cpct_getScreenPtr                 cpct_video
+     000066C7  __divsint                          
+     000066D0  __divschar                         
+     000066D7  __div8                             
+     000066DB  __div_signexte                     
+     000066DF  __div16                            
+     00006705  __get_remainder                    
+ASxxxx Linker V03.00 + NoICE + sdld,  page 4.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_DATA                               0000670F    0000001B =          27. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000670F  _g_message                         message
+     00006726  _g_gravity                         entities
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 5.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_INITIALIZED                        0000672A    00000002 =           2. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000672A  _frameCount                        main
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 6.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HOME                               0000672C    00000C5A =        3162. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000672C  ___fssub                           _fssub
+     00006761  ___fsmul                           _fsmul
+     00006AC6  ___fsgt                            _fsgt
+     00006BC1  ___fslt                            _fslt
+     00006CBC  ___fsadd                           _fsadd
+     00007085  ___fs2schar                        _fs2schar
+     000070D3  __mullong                          _mullong
+     00007257  ___fs2slong                        _fs2slong
+     000072D4  ___fs2ulong                        _fs2ulong
+ASxxxx Linker V03.00 + NoICE + sdld,  page 7.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_INITIALIZER                        00007386    00000002 =           2. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00 + NoICE + sdld,  page 8.
+
+Files Linked                              [ module(s) ]
+
+obj/main.rel                              [ main ]
+obj/msg/message.rel                       [ message ]
+obj/entities/entities.rel                 [ entities ]
+obj/entities/oldgeek.rel                  [ oldgeek ]
+
+
+Libraries Linked                          [ object file ]
+
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ _fssub.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_setPalette_cbindings.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_isKeyPressed.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_scanKeyboard_f.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ _fsmul.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_setPALColour_cbindings.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_drawStringM0.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_drawSprite_cbindings.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ _fsgt.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ modunsigned.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_drawCharM0.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ divunsigned.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ _fslt.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_fw2hw_cbindings.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ keyboard.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ mul.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ _fsadd.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_firmware2hw_colour_table.re ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_setVideoMode_cbindings.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_dc_mode0_ct.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_memset_cbinding.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_removeInterruptHandler.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ _fs2schar.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ _mullong.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ modsigned.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpc_mode_rom_status.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/cpctelera.lib
+                                          [ cpct_getScreenPtr_cbindings.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ divsigned.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ _fs2slong.rel ]
+/home/tiry/Amstrad/utilities/cpctelera/cpctelera/tools/sdcc-3.6.8-r9946/bin/../share/sdcc/lib/z80/z80.lib
+                                          [ _fs2ulong.rel ]
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 9.
+
+User Base Address Definitions
+
+_CODE = 0x4000
+_DATA = 0x0000
+
+
